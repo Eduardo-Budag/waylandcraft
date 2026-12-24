@@ -136,11 +136,10 @@ public class RenderUtils {
 		}
 	);
 	
-	public static void renderFramebuffer(WindowFramebuffer framebuffer, PoseStack poseStack, SubmitNodeCollector collector, boolean cutout, Vec3 origin, Vec3 spanX, Vec3 spanY) {
+	public static void renderFramebuffer(WindowFramebuffer framebuffer, PoseStack poseStack, SubmitNodeCollector collector, boolean cutout, Vec3 origin, Vec3 spanX, Vec3 spanY, int light) {
 		if(!framebuffer.isValid()) return;
 		
 		if(IrisCompat.isShaderActive()) {
-			int light = LightCoordsUtil.FULL_SKY;
 			int colorFront = ARGB.white(1.0f);
 			int colorBack = ARGB.black(1.0f);
 			

@@ -56,8 +56,8 @@ public class WindowDisplay extends AbstractWindowDisplay {
 	}
 	
 	@Override
-	public void renderFramebuffer(PoseStack poseStack, SubmitNodeCollector collector, Vec3 origin, Vec3 spanX, Vec3 spanY) {
-		RenderUtils.renderFramebuffer(window.getFramebuffer(), poseStack, collector, true, origin, spanX, spanY);
+	public void renderFramebuffer(PoseStack poseStack, SubmitNodeCollector collector, Vec3 origin, Vec3 spanX, Vec3 spanY, int light) {
+		RenderUtils.renderFramebuffer(window.getFramebuffer(), poseStack, collector, true, origin, spanX, spanY, light);
 	}
 	
 	@Override

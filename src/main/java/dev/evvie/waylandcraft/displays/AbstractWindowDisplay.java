@@ -6,7 +6,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import dev.evvie.waylandcraft.math.WorldPlane;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
 
 public abstract class AbstractWindowDisplay {
@@ -34,7 +39,7 @@ public abstract class AbstractWindowDisplay {
 	public abstract boolean isValid();
 	public abstract void updateGeometry();
 	
-	public abstract void renderFramebuffer(PoseStack poseStack, SubmitNodeCollector collector, Vec3 origin, Vec3 spanX, Vec3 spanY);
+	public abstract void renderFramebuffer(PoseStack poseStack, SubmitNodeCollector collector, Vec3 origin, Vec3 spanX, Vec3 spanY, int light);
 	public abstract @Nullable FramebufferRenderable getFramebuffer();
 	
 	public void rotate(Vec3 normal, Vec3 down) {
@@ -105,8 +110,20 @@ public abstract class AbstractWindowDisplay {
 		PoseStack poseStack = ctx.poseStack();
 		poseStack.pushPose();
 		poseStack.translate(originRel.x, originRel.y, originRel.z);
-		renderFramebuffer(poseStack, ctx.submitNodeCollector(), bufOffset, localX.scale(bufWidth), localY.scale(bufHeight));
+		renderFramebuffer(poseStack, ctx.submitNodeCollector(), bufOffset, localX.scale(bufWidth), localY.scale(bufHeight), getLightCoords());
 		poseStack.popPose();
+	}
+	
+	/* Light coords of the window position, sampled the same way vanilla entities do it (EntityRenderer#getPackedLightCoords),
+	 so that shader packs light the windows with block light (torches, glowstone, etc.) and sky light instead of always-full sky */
+	protected int getLightCoords() {
+		Level level = Minecraft.getInstance().level;
+		if(level == null) return LightCoordsUtil.FULL_SKY;
+		
+		BlockPos pos = BlockPos.containing(pivot);
+		int blockLight = level.getBrightness(LightLayer.BLOCK, pos);
+		int skyLight = level.getBrightness(LightLayer.SKY, pos);
+		return LightCoordsUtil.pack(blockLight, skyLight);
 	}
 	
 	/* Transform absolute world coordinates to surface-local pixel coordinates relative to geometry (0, 0)

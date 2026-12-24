@@ -28,7 +28,7 @@ public class ItemFrameRendererMixin {
 		WLCToplevel toplevel = ((IMyItemFrameRenderState) renderState).getToplevel();
 		
 		if(toplevel == null) original.call(itemStackRenderState, poseStack, collector, light, overlay, outlineColor);
-		else WaylandCraft.instance.windowInItemFrameRenderer.render(toplevel, poseStack, collector);
+		else WaylandCraft.instance.windowInItemFrameRenderer.render(toplevel, poseStack, collector, light);
 	}
 	
 	@Inject(method = "extractRenderState", at = @At("HEAD"))

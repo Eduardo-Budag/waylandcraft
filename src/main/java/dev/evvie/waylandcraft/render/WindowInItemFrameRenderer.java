@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class WindowInItemFrameRenderer {
 	
-	public void render(WLCToplevel toplevel, PoseStack poseStack, SubmitNodeCollector collector) {
+	public void render(WLCToplevel toplevel, PoseStack poseStack, SubmitNodeCollector collector, int light) {
 		WindowFramebuffer buf = toplevel.getFramebuffer();
 		if(buf == null) return;
 		
@@ -40,7 +40,7 @@ public class WindowInItemFrameRenderer {
 		x += resolution / 2 - width / 2;
 		y += resolution / 2 - height / 2;
 		
-		RenderUtils.renderFramebuffer(buf, poseStack, collector, true, new Vec3(x, y, 0), new Vec3(w, 0, 0), new Vec3(0, h, 0));
+		RenderUtils.renderFramebuffer(buf, poseStack, collector, true, new Vec3(x, y, 0), new Vec3(w, 0, 0), new Vec3(0, h, 0), light);
 		
 		poseStack.popPose();
 	}

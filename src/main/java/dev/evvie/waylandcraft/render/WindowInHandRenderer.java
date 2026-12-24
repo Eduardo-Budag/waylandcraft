@@ -93,7 +93,7 @@ public class WindowInHandRenderer {
 		poseStack.scale(wscale, hscale, 1);
 		poseStack.translate(-0.5, -0.5, 0);
 		
-		RenderUtils.renderFramebuffer(buf, poseStack, collector, false, new Vec3(0, 1, 0), new Vec3(1, 0, 0), new Vec3(0, -1, 0));
+		RenderUtils.renderFramebuffer(buf, poseStack, collector, false, new Vec3(0, 1, 0), new Vec3(1, 0, 0), new Vec3(0, -1, 0), light);
 	}
 	
 	public void renderPlayerArm(PoseStack poseStack, SubmitNodeCollector collector, int light, float handHeight, float attack, HumanoidArm humanoidArm) {
